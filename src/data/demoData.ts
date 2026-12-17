@@ -43,15 +43,6 @@ export interface Team extends TeamResult {
   accuracyScore: number;
 }
 
-export interface MetricPoint {
-  ts: string;
-  p50: number;
-  p90: number;
-  p99: number;
-  tps: number;
-  correctness: number;
-}
-
 export interface ProtocolMetric {
   protocol: Protocol;
   p50: number;
@@ -369,44 +360,6 @@ export function rankTeams(results: TeamResult[]): Team[] {
 }
 
 export const TEAMS: Team[] = rankTeams(TEAM_RESULTS);
-
-/** One animation step: wobble each baseline by up to 2%. Never compounds, so nothing drifts. */
-export function simulateTick(results: TeamResult[] = TEAM_RESULTS): Team[] {
-  return rankTeams(
-    results.map((t) => {
-      if (t.status === 'Failed') return t;
-      const jitter = (Math.random() - 0.5) * 0.04;
-      return {
-        ...t,
-        p99Latency: round(t.p99Latency * (1 + jitter), 3),
-        maxTps: Math.round(t.maxTps * (1 - jitter * 0.5)),
-      };
-    })
-  );
-}
-
-/** A made-up history that ends at `now`: one point per minute, with two spikes and a dip. */
-export function generateMetricTimeSeries(
-  team: TeamResult,
-  points: number,
-  now: number
-): MetricPoint[] {
-  const series: MetricPoint[] = [];
-  for (let i = points - 1; i >= 0; i--) {
-    const wave = Math.sin(i * 0.7 + 1.2) * 0.15 + Math.sin(i * 1.3) * 0.08;
-    const spike = i === 8 || i === 19 ? 2.1 : 1;
-    const dip = i === 14 ? 0.7 : 1;
-    series.push({
-      ts: new Date(now - i * 60_000).toISOString(),
-      p50: round(team.p50Latency * (1 + wave * 0.3) * spike * dip, 3),
-      p90: round(team.p90Latency * (1 + wave * 0.4) * spike * dip, 3),
-      p99: round(team.p99Latency * (1 + wave * 0.5) * spike * dip, 3),
-      tps: Math.round(team.maxTps * (0.85 + wave * 0.15) * dip),
-      correctness: round(Math.min(100, team.correctness * (1 + wave * 0.02)), 2),
-    });
-  }
-  return series;
-}
 
 const PROTOCOL_EFFECT: Record<Protocol, { latency: number; tps: number; correctness: number }> = {
   FIX: { latency: 0.95, tps: 1.05, correctness: 0.3 },

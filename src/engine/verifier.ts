@@ -42,7 +42,7 @@ export function verify(commands: Command[], acks: Ack[], engine: MatchingEngine)
   };
 }
 
-function sameAck(a: Ack, b: Ack): boolean {
+export function sameAck(a: Ack, b: Ack): boolean {
   return (
     a.accepted === b.accepted &&
     a.resting === b.resting &&

@@ -12,11 +12,10 @@ import {
   Legend,
   ReferenceLine,
 } from 'recharts';
-import type { MetricPoint } from '@/data/mockData';
+import type { MetricPoint } from '@/data/demoData';
 
 interface Props {
   data: MetricPoint[];
-  teamName: string;
 }
 
 function formatTs(ts: string) {
@@ -24,7 +23,15 @@ function formatTs(ts: string) {
   return `${d.getUTCHours().toString().padStart(2, '0')}:${d.getUTCMinutes().toString().padStart(2, '0')}`;
 }
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { name: string; value: number; color: string }[];
+  label?: string;
+}) {
   if (!active || !payload || !payload.length) return null;
   return (
     <div className="bg-surface-2 border border-border rounded-md p-3 shadow-card-elevated text-xs font-mono-data">
@@ -39,7 +46,7 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
   );
 }
 
-export default function LatencyChartInner({ data, teamName }: Props) {
+export default function LatencyChartInner({ data }: Props) {
   const formatted = data.map((d) => ({ ...d, time: formatTs(d.ts) }));
 
   return (
@@ -61,7 +68,8 @@ export default function LatencyChartInner({ data, teamName }: Props) {
             tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
             axisLine={{ stroke: 'var(--border)' }}
             tickLine={false}
-            interval={4}
+            interval="preserveStartEnd"
+            minTickGap={24}
           />
           <YAxis
             tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
@@ -75,7 +83,13 @@ export default function LatencyChartInner({ data, teamName }: Props) {
             iconType="circle"
             iconSize={6}
           />
-          <ReferenceLine y={5} stroke="var(--neon-amber)" strokeDasharray="4 2" strokeOpacity={0.5} label={{ value: 'warn', fill: 'var(--neon-amber)', fontSize: 9 }} />
+          <ReferenceLine
+            y={5}
+            stroke="var(--neon-amber)"
+            strokeDasharray="4 2"
+            strokeOpacity={0.5}
+            label={{ value: 'warn', fill: 'var(--neon-amber)', fontSize: 9 }}
+          />
           <Line
             type="monotone"
             dataKey="p50"

@@ -10,7 +10,7 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts';
-import type { MetricPoint } from '@/data/mockData';
+import type { MetricPoint } from '@/data/demoData';
 
 interface Props {
   data: MetricPoint[];
@@ -21,7 +21,15 @@ function formatTs(ts: string) {
   return `${d.getUTCHours().toString().padStart(2, '0')}:${d.getUTCMinutes().toString().padStart(2, '0')}`;
 }
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: { value: number }[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { value: number }[];
+  label?: string;
+}) {
   if (!active || !payload || !payload.length) return null;
   return (
     <div className="bg-surface-2 border border-border rounded-md p-3 shadow-card-elevated text-xs font-mono-data">
@@ -50,7 +58,8 @@ export default function ThroughputChartInner({ data }: Props) {
             tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
             axisLine={{ stroke: 'var(--border)' }}
             tickLine={false}
-            interval={4}
+            interval="preserveStartEnd"
+            minTickGap={24}
           />
           <YAxis
             tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}

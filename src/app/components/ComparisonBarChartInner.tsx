@@ -1,10 +1,27 @@
 'use client';
 
 import React from 'react';
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,  } from 'recharts';
-import type { Team } from '@/data/mockData';
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from 'recharts';
+import type { Team } from '@/data/demoData';
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { name: string; value: number; color: string }[];
+  label?: string;
+}) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-surface-2 border border-border rounded-md p-3 shadow-card-elevated text-xs font-mono-data">
@@ -29,7 +46,11 @@ export default function ComparisonBarChartInner({ teams }: { teams: Team[] }) {
 
   return (
     <ResponsiveContainer width="100%" height={240}>
-      <BarChart data={top8} margin={{ top: 8, right: 16, left: -10, bottom: 0 }} barCategoryGap="25%">
+      <BarChart
+        data={top8}
+        margin={{ top: 8, right: 16, left: -10, bottom: 0 }}
+        barCategoryGap="25%"
+      >
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis
           dataKey="name"

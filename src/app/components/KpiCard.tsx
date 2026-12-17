@@ -1,7 +1,5 @@
 import React from 'react';
 import { LucideIcon } from 'lucide-react';
-import Icon from '@/components/ui/AppIcon';
-
 
 interface KpiCardProps {
   label: string;
@@ -57,7 +55,9 @@ export default function KpiCard({
       </div>
 
       <div className="flex items-end gap-1.5">
-        <span className={`font-mono-data font-bold leading-none ${accentClass} ${isHero ? 'text-metric-hero' : 'text-metric-md'}`}>
+        <span
+          className={`font-mono-data font-bold leading-none ${accentClass} ${isHero ? 'text-metric-hero' : 'text-metric-md'}`}
+        >
           {value}
         </span>
         {unit && (
@@ -65,15 +65,17 @@ export default function KpiCard({
         )}
       </div>
 
-      {subValue && (
-        <p className="text-[11px] text-muted-foreground font-mono-data">{subValue}</p>
-      )}
+      {subValue && <p className="text-[11px] text-muted-foreground font-mono-data">{subValue}</p>}
 
       {trend && trendValue && (
         <div className="flex items-center gap-1 mt-auto">
           <span
             className={`text-[10px] font-semibold font-mono-data ${
-              trend === 'up' ? 'text-neon-green' : trend === 'down' ? 'text-neon-magenta' : 'text-muted-foreground'
+              trend === 'up'
+                ? 'text-neon-green'
+                : trend === 'down'
+                  ? 'text-neon-magenta'
+                  : 'text-muted-foreground'
             }`}
           >
             {trendValue}

@@ -2,264 +2,66 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Blue is the bid, red is the ask, yellow is a trade. Nothing else on screen uses them. */
+:root {
+  --ground: #1b2126;
+  --pane: #242b31;
+  --raised: #303940;
+  --line: #3c464e;
+  --text: #e1e6ea;
+  --dim: #9aa6af;
+  --bid: #7db4ea;
+  --bid-fill: #2d639c;
+  --ask: #ee9484;
+  --ask-fill: #a5473b;
+  --trade: #f2cb3d;
+}
+
 @layer base {
   * {
-    box-sizing: border-box;
-    border-color: var(--border);
-  }
-
-  body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    border-color: var(--line);
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
   }
 
   html {
-    scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6,
-  p {
-    margin: 0;
-  }
-}
-
-:root {
-  --background: #080c14;
-  --foreground: #e2e8f0;
-  --primary: #00f5d4;
-  --primary-foreground: #080c14;
-  --secondary: #0d1421;
-  --secondary-foreground: #94a3b8;
-  --accent: #39ff14;
-  --accent-foreground: #080c14;
-  --muted: #1a2236;
-  --muted-foreground: #64748b;
-  --card: #0d1421;
-  --card-foreground: #e2e8f0;
-  --border: #1e2d45;
-  --input: #1a2236;
-  --ring: #00f5d4;
-  --radius: 8px;
-  --font-sans: var(--font-geist), 'Geist', sans-serif;
-  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
-  --neon-cyan: #00f5d4;
-  --neon-green: #39ff14;
-  --neon-magenta: #ff2d78;
-  --neon-amber: #f59e0b;
-  --neon-blue: #3b82f6;
-  --surface-1: #0d1421;
-  --surface-2: #111827;
-  --surface-3: #1a2236;
-}
-
-@layer utilities {
-  .font-mono-data {
-    font-family: var(--font-mono);
+  body {
+    background-color: var(--ground);
+    color: var(--text);
     font-variant-numeric: tabular-nums;
   }
 
-  .neon-text-cyan {
-    color: var(--neon-cyan);
-    text-shadow:
-      0 0 10px rgba(0, 245, 212, 0.6),
-      0 0 20px rgba(0, 245, 212, 0.3);
-  }
-
-  .neon-text-green {
-    color: var(--neon-green);
-    text-shadow:
-      0 0 10px rgba(57, 255, 20, 0.6),
-      0 0 20px rgba(57, 255, 20, 0.3);
-  }
-
-  .neon-text-magenta {
-    color: var(--neon-magenta);
-    text-shadow:
-      0 0 10px rgba(255, 45, 120, 0.6),
-      0 0 20px rgba(255, 45, 120, 0.3);
-  }
-
-  .neon-border-cyan {
-    border-color: var(--neon-cyan);
-    box-shadow:
-      0 0 8px rgba(0, 245, 212, 0.3),
-      inset 0 0 8px rgba(0, 245, 212, 0.05);
-  }
-
-  .neon-border-green {
-    border-color: var(--neon-green);
-    box-shadow:
-      0 0 8px rgba(57, 255, 20, 0.3),
-      inset 0 0 8px rgba(57, 255, 20, 0.05);
-  }
-
-  .neon-border-magenta {
-    border-color: var(--neon-magenta);
-    box-shadow:
-      0 0 8px rgba(255, 45, 120, 0.3),
-      inset 0 0 8px rgba(255, 45, 120, 0.05);
-  }
-
-  .neon-glow-cyan {
-    box-shadow:
-      0 0 15px rgba(0, 245, 212, 0.4),
-      0 0 30px rgba(0, 245, 212, 0.15);
-  }
-
-  .card-surface {
-    background-color: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-
-  .card-surface-elevated {
-    background-color: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-  }
-
-  .live-pulse {
-    animation: livePulse 2s ease-in-out infinite;
-  }
-
-  .rank-up {
-    animation: rankUp 0.6s ease-out;
-  }
-
-  .rank-down {
-    animation: rankDown 0.6s ease-out;
-  }
-
-  .scanline-overlay {
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.03) 2px,
-      rgba(0, 0, 0, 0.03) 4px
-    );
-    pointer-events: none;
-  }
-
-  .terminal-grid-bg {
-    background-image:
-      linear-gradient(rgba(0, 245, 212, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 245, 212, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .metric-flash {
-    animation: metricFlash 0.4s ease-out;
-  }
-
-  .sidebar-transition {
-    transition: width 300ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .heatmap-cell-hot {
-    background-color: rgba(255, 45, 120, 0.7);
-  }
-
-  .heatmap-cell-warm {
-    background-color: rgba(245, 158, 11, 0.6);
-  }
-
-  .heatmap-cell-cool {
-    background-color: rgba(0, 245, 212, 0.5);
-  }
-
-  .heatmap-cell-cold {
-    background-color: rgba(57, 255, 20, 0.4);
-  }
-
-  .scrollbar-terminal::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
-  }
-
-  .scrollbar-terminal::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-
-  .scrollbar-terminal::-webkit-scrollbar-thumb {
-    background: var(--border);
-    border-radius: 2px;
-  }
-
-  .scrollbar-terminal::-webkit-scrollbar-thumb:hover {
-    background: var(--neon-cyan);
+  :focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 1px;
   }
 }
 
-@keyframes livePulse {
-  0%,
-  100% {
-    opacity: 1;
+@layer components {
+  .button {
+    @apply h-7 px-2.5 bg-raised border border-line text-text hover:bg-line disabled:opacity-50;
   }
-  50% {
-    opacity: 0.4;
-  }
-}
 
-@keyframes rankUp {
-  0% {
-    background-color: rgba(57, 255, 20, 0.2);
+  .field {
+    @apply h-7 px-2 bg-ground border border-line text-text;
   }
-  100% {
-    background-color: transparent;
-  }
-}
 
-@keyframes rankDown {
-  0% {
-    background-color: rgba(255, 45, 120, 0.2);
+  .grid-table {
+    @apply w-full text-left whitespace-nowrap;
   }
-  100% {
-    background-color: transparent;
-  }
-}
 
-@keyframes metricFlash {
-  0% {
-    background-color: rgba(0, 245, 212, 0.2);
+  .grid-table thead th {
+    @apply h-7 px-3 font-normal text-dim border-b border-line;
   }
-  100% {
-    background-color: transparent;
-  }
-}
 
-@keyframes slideInFromBottom {
-  from {
-    transform: translateY(10px);
-    opacity: 0;
+  .grid-table tbody :is(th, td) {
+    @apply h-8 px-3 border-b border-line/50;
   }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
+  .grid-table .num {
+    @apply text-right;
   }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-slide-in {
-  animation: slideInFromBottom 0.3s ease-out;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.25s ease-out;
 }

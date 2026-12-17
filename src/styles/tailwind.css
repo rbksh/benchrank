@@ -20,7 +20,13 @@
     scroll-behavior: smooth;
   }
 
-  h1, h2, h3, h4, h5, h6, p {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
     margin: 0;
   }
 }
@@ -62,36 +68,50 @@
 
   .neon-text-cyan {
     color: var(--neon-cyan);
-    text-shadow: 0 0 10px rgba(0, 245, 212, 0.6), 0 0 20px rgba(0, 245, 212, 0.3);
+    text-shadow:
+      0 0 10px rgba(0, 245, 212, 0.6),
+      0 0 20px rgba(0, 245, 212, 0.3);
   }
 
   .neon-text-green {
     color: var(--neon-green);
-    text-shadow: 0 0 10px rgba(57, 255, 20, 0.6), 0 0 20px rgba(57, 255, 20, 0.3);
+    text-shadow:
+      0 0 10px rgba(57, 255, 20, 0.6),
+      0 0 20px rgba(57, 255, 20, 0.3);
   }
 
   .neon-text-magenta {
     color: var(--neon-magenta);
-    text-shadow: 0 0 10px rgba(255, 45, 120, 0.6), 0 0 20px rgba(255, 45, 120, 0.3);
+    text-shadow:
+      0 0 10px rgba(255, 45, 120, 0.6),
+      0 0 20px rgba(255, 45, 120, 0.3);
   }
 
   .neon-border-cyan {
     border-color: var(--neon-cyan);
-    box-shadow: 0 0 8px rgba(0, 245, 212, 0.3), inset 0 0 8px rgba(0, 245, 212, 0.05);
+    box-shadow:
+      0 0 8px rgba(0, 245, 212, 0.3),
+      inset 0 0 8px rgba(0, 245, 212, 0.05);
   }
 
   .neon-border-green {
     border-color: var(--neon-green);
-    box-shadow: 0 0 8px rgba(57, 255, 20, 0.3), inset 0 0 8px rgba(57, 255, 20, 0.05);
+    box-shadow:
+      0 0 8px rgba(57, 255, 20, 0.3),
+      inset 0 0 8px rgba(57, 255, 20, 0.05);
   }
 
   .neon-border-magenta {
     border-color: var(--neon-magenta);
-    box-shadow: 0 0 8px rgba(255, 45, 120, 0.3), inset 0 0 8px rgba(255, 45, 120, 0.05);
+    box-shadow:
+      0 0 8px rgba(255, 45, 120, 0.3),
+      inset 0 0 8px rgba(255, 45, 120, 0.05);
   }
 
   .neon-glow-cyan {
-    box-shadow: 0 0 15px rgba(0, 245, 212, 0.4), 0 0 30px rgba(0, 245, 212, 0.15);
+    box-shadow:
+      0 0 15px rgba(0, 245, 212, 0.4),
+      0 0 30px rgba(0, 245, 212, 0.15);
   }
 
   .card-surface {
@@ -180,33 +200,60 @@
 }
 
 @keyframes livePulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
 }
 
 @keyframes rankUp {
-  0% { background-color: rgba(57, 255, 20, 0.2); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(57, 255, 20, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes rankDown {
-  0% { background-color: rgba(255, 45, 120, 0.2); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(255, 45, 120, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes metricFlash {
-  0% { background-color: rgba(0, 245, 212, 0.2); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: rgba(0, 245, 212, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
 }
 
 @keyframes slideInFromBottom {
-  from { transform: translateY(10px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .animate-slide-in {

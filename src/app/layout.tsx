@@ -23,23 +23,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'BenchRank — IICPC Summer Hackathon 2026 Live Leaderboard',
+  title: 'BenchRank | Matching engine benchmark',
   description:
-    'Real-time distributed benchmarking leaderboard for IICPC Summer Hackathon 2026, streaming live latency, throughput, and correctness metrics for trading infrastructure submissions.',
+    'A limit order book, an open-loop benchmark and a correctness checker for trading engines. Built for the IICPC Summer Trading Hackathon 2026.',
   icons: {
     icon: [{ url: '/favicon.ico', type: 'image/x-icon' }],
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable} ${geistMono.variable} dark`}>
-      <body className={geist.className}>{children}
-
-        <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fbenchrank2132back.builtwithrocket.new&_be=https%3A%2F%2Fappanalytics.rocket.new&_v=0.1.18" />
-        <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2" /></body>
+      <body className={geist.className}>{children}</body>
     </html>
   );
 }

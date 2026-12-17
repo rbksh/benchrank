@@ -1,11 +1,6 @@
 import React from 'react';
-import AppLayout from '@/components/AppLayout';
-import LiveLeaderboardClient from './components/LiveLeaderboardClient';
+import MarketScreen from './components/MarketScreen';
 
-export default function LiveLeaderboardPage() {
-  return (
-    <AppLayout>
-      <LiveLeaderboardClient />
-    </AppLayout>
-  );
+export default function MarketPage() {
+  return <MarketScreen />;
 }

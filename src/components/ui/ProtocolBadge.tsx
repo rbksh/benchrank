@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Protocol } from '@/data/mockData';
+import type { Protocol } from '@/data/demoData';
 
 const PROTOCOL_STYLES: Record<Protocol, string> = {
   FIX: 'bg-neon-cyan/10 text-neon-cyan border-neon-cyan/30',

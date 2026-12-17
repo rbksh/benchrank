@@ -50,7 +50,8 @@
     "lint:fix": "next lint --fix",
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md,json}\"",
     "serve": "next start",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "bench": "node scripts/bench.ts"
   },
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.15",

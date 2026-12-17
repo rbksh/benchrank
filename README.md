@@ -4,9 +4,9 @@ BenchRank measures matching engines, the programs at the heart of a stock exchan
 
 I built it for the prelims of the IICPC Summer Trading Hackathon 2026.
 
-**Live site:** [benchrank.vercel.app](https://benchrank.vercel.app). Open the **Engine Lab** and press Run.
+**Live site:** [benchrank.vercel.app](https://benchrank.vercel.app). The front page is a live market running on the engine in this repo.
 
-![Engine Lab results](docs/images/engine-lab.png)
+![Live market screen](docs/images/market.png)
 
 This README assumes you know nothing about trading. Read it from the top and each section uses only what came before it. If you already know what an order book is, skip to [section 3](#3-how-the-matching-engine-works).
 
@@ -19,7 +19,7 @@ This README assumes you know nothing about trading. Read it from the top and eac
 5. [Measuring latency honestly](#5-measuring-latency-honestly)
 6. [Checking the answers](#6-checking-the-answers)
 7. [The score](#7-the-score)
-8. [Reading the results](#8-reading-the-results)
+8. [Reading the screens](#8-reading-the-screens)
 9. [What is real and what is sample data](#9-what-is-real-and-what-is-sample-data)
 10. [Running it yourself](#10-running-it-yourself)
 11. [Code map](#11-code-map)
@@ -456,7 +456,7 @@ g(x) = \text{clamp}\left( \frac{\ln(x / x_{\text{worst}})}{\ln(x_{\text{best}} /
 
 "Clamp" means anything below 0 becomes 0 and anything above 1 becomes 1. The logarithm makes ratios count: going from 100 µs to 10 µs earns the same as going from 10 µs to 1 µs, because both are 10 times faster.
 
-In the Engine Lab, best and worst are 1 µs and 10 ms for p99, and 2,000,000 and 10,000 orders per second for the sustained rate.
+For these engines, best and worst are 1 µs and 10 ms for p99, and 2,000,000 and 10,000 orders per second for the sustained rate.
 
 ### The correctness gate
 
@@ -504,39 +504,68 @@ V = \text{clamp}\left(\frac{a - 0.9}{0.1},\; 0,\; 1\right)
 
 ### Worked example
 
-Take Indexed Book from the screenshot: p50 = 397 ns, p99 = 19.6 µs, sustained rate 2,262k/s, everything correct and on time.
+Take Indexed Book from the benchmark run in [section 8](#the-benchmark-page): p50 = 401 ns, p99 = 62.0 µs, sustained rate 2,219,000 per second, everything correct and on time.
 
 1. $G = 1^{10} = 1$
-2. $g(p_{99}) = \ln(19.6 / 10000) / \ln(1 / 10000) \approx 0.677$
-3. $g(\lambda^{*}) = 1$, since 2,262k is above the 2,000k ceiling
-4. Speed $= 333 \times (0.677 + 1)/2 \approx 279$
-5. $R = 1 - \tfrac{1}{2}\log_{10}(19600/397) \approx 0.153$, and $V = 1$
-6. Stability $= 333 \times (0.153 + 1)/2 \approx 192$
+2. $g(p_{99}) = \ln(62 / 10000) / \ln(1 / 10000) \approx 0.552$
+3. $g(\lambda^{*}) = 1$, since 2,219,000 is above the 2,000,000 ceiling
+4. Speed $= 333 \times (0.552 + 1)/2 \approx 258$
+5. $R = 0$, because p99 is more than 100 times p50, and $V = 1$
+6. Stability $= 333 \times (0 + 1)/2 \approx 167$
 7. Accuracy $= 334$
 
-Total: $279 + 192 + 334 = 805$, the number on the screen.
+Total: $258 + 167 + 334 = 759$, the number on the screen. Being correct earned most of it. The long tail cost 166 points.
 
 The best and worst values, the 50/50 splits and the power of 10 are choices I made. They are sensible, not universal. Change them and the scores change.
 
 ---
 
-## 8. Reading the results
+## 8. Reading the screens
 
-The run in the screenshot sent 20,000 orders at 400,000 per second with seed 42:
+### The Market page
 
-| Engine | Score | p50 | p99 | p99 without queueing | Correct |
+This is the order book from [section 3](#3-how-the-matching-engine-works), running in your browser on the order flow from [section 4](#4-generating-a-fake-market). Nothing is pre-recorded.
+
+Start with the **ladder**, the column of prices right of centre. It is the order book from section 1. Blue numbers on the left are shares people want to buy at each price. Red numbers on the right are shares for sale. The yellow price is the last trade.
+
+Everything to the left of the ladder is the past, and it scrolls into the present:
+
+- **The coloured bands** show how many shares were waiting at each price over time. Brighter means more. Each band lines up with its row in the ladder.
+- **Yellow dots** are trades. A bigger dot is a bigger trade.
+- **The yellow line** along the top is the traded price, zoomed out so large moves fit.
+- **The white marks** along the bottom are wrong answers. The other four engines receive the same messages as the correct one, and a mark appears whenever one of them disagrees with it.
+
+On the far right is every trade as it happens. "Bought" means the incoming order was a buyer.
+
+**Press "Start a crash".** This forces the Markov chain into its crash regime:
+
+![The market during a crash](docs/images/crash.png)
+
+The price line falls off a cliff and the bands disappear, because the waiting orders are now at old prices far above. The spread widens. All three broken engines start making mistakes at the same moment, because a crash means many more trades and each trade is a chance to get one wrong. The Naive Book lane stays empty: it is slow, but it is never wrong.
+
+A market ends after 30,000 messages and a new one starts with the next seed.
+
+### The Benchmark page
+
+![Benchmark results](docs/images/benchmark.png)
+
+The Market page shows whether engines are *right*. This page shows how *fast* they are, timed on the server. The run above sent 20,000 messages at 400,000 per second with seed 42:
+
+| Engine | Score | p50 | p99 | p99, engine only | Correct |
 |---|---|---|---|---|---|
-| Indexed Book | **805** | 397 ns | 19.6 µs | 2.7 µs | 100% |
-| Naive Book | **668** | 1.1 µs | 827.4 µs | 4.8 µs | 100% |
-| Ghost Cancel | **407** | 301 ns | 100.9 µs | 2.2 µs | 94.08% |
-| Wrong Price | **253** | 301 ns | 226.3 µs | 1.6 µs | 89.85% |
-| Queue Jumper | **119** | 301 ns | 222.2 µs | 2.4 µs | 83.41% |
+| Indexed Book | **759** | 401 ns | 62.0 µs | 1.3 µs | 100% |
+| Naive Book | **452** | 70.7 µs | 2.69 ms | 6.8 µs | 100% |
+| Ghost Cancel | **392** | 401 ns | 419.8 µs | 1.3 µs | 94.08% |
+| Wrong Price | **249** | 401 ns | 162.8 µs | 2.6 µs | 89.85% |
+| Queue Jumper | **111** | 501 ns | 589.8 µs | 1.7 µs | 83.41% |
 
-**Look at Naive Book.** Without queueing, its p99 is 4.8 µs, less than twice Indexed Book's 2.7 µs. You might call it good enough. With queueing it is 827 µs, about 42 times worse than Indexed Book. At this rate an order arrives every 2.5 µs on average, and even faster in a crash, so a slightly slow engine falls behind and the line keeps growing. Coordinated omission hides exactly this.
+In the chart, each bar runs from the median to the slowest order in a thousand. The yellow mark is p99 and the hollow circle is p99 for the engine on its own, with no queue. Each step along the scale is ten times slower than the last.
 
-**The broken engines have the best p50.** They still come last, because of the gate.
+**Look at Naive Book.** Timed on its own, its p99 is 6.8 µs. That sounds fine. With the queue included it is 2.69 ms, about 400 times longer, and past the 1 ms limit. At this rate an order arrives every 2.5 µs on average, and faster in a crash, so a slightly slow engine falls behind and the line keeps growing. Coordinated omission hides exactly this.
 
-**Expect the timings to move.** Yours will differ from mine and from one run to the next, p99 most of all, because it depends on when the runtime pauses to clean up memory. The correctness column never changes for a given seed and order count.
+**The broken engines are fast.** Two of them match the best median. They still come last, because of the correctness gate.
+
+**Expect the timings to move.** Yours will differ from mine and from one run to the next, p99 most of all, because it depends on when the runtime pauses to clean up memory. The correctness column never changes for a given seed and message count.
 
 ---
 
@@ -544,12 +573,11 @@ The run in the screenshot sent 20,000 orders at 400,000 per second with seed 42:
 
 | Page | Data |
 |---|---|
-| **Engine Lab** | Real. Measured on the server each time you press Run. |
-| **Leaderboard, Team Detail, Protocol Analytics** | Sample data. The 12 teams, their members and their raw measurements are invented. |
+| **Market** | The orders are synthetic. The order book, the trades and the mistakes are real output from the engines, computed in your browser. |
+| **Benchmark** | Real timings, measured on the server on each run. |
+| **Sample competition** | The 12 teams, their members and their raw measurements are invented. |
 
-The sample pages show what a full competition would look like, and each carries a "DEMO DATA" badge. Their scores and ranks are computed from the invented measurements with the same scoring function, using latency and throughput limits suited to networked servers. The small movements every three seconds are simulated.
-
-![Leaderboard with sample data](docs/images/leaderboard.png)
+The sample pages show what a full competition would look like, and each one says the teams are invented. Scores and ranks are computed from the invented measurements with the same scoring function, using latency and throughput limits suited to networked servers.
 
 ### The protocols on those pages
 
@@ -558,10 +586,6 @@ A protocol is the format that traders and exchanges use to talk:
 - **FIX** is the finance industry's standard message format, in use since the 1990s.
 - **REST** is ordinary web requests. Easy to use, with extra overhead on every message.
 - **WebSocket** keeps one connection open so both sides can send at any time.
-
-![Heatmap by protocol](docs/images/protocol-heatmap.png)
-
-A dash in the heatmap means the team doesn't support that protocol.
 
 ---
 
@@ -599,7 +623,7 @@ Things worth trying:
 
 ### The API
 
-The Engine Lab page calls one endpoint, and you can call it too:
+The Benchmark page calls one endpoint, and you can call it too:
 
 ```bash
 curl "https://benchrank.vercel.app/api/benchmark?orders=20000&rate=400000&seed=42"
@@ -618,7 +642,7 @@ export interface MatchingEngine {
 }
 ```
 
-Add it to the `CONTESTANTS` list in [`src/engine/contestants.ts`](src/engine/contestants.ts). It will show up in the terminal and in the Engine Lab.
+Add it to the `CONTESTANTS` list in [`src/engine/contestants.ts`](src/engine/contestants.ts). It will show up in the terminal, on the Market page and on the Benchmark page.
 
 ---
 
@@ -636,10 +660,14 @@ src/engine/            The benchmark. Plain TypeScript with no dependencies.
   verifier.ts          Answer checking
   scoring.ts           The score out of 1000
   benchmark.ts         Runs all of the above in order
+  session.ts           The live market behind the Market page
+  describe.ts          Turns orders and mistakes into sentences
 src/app/
   api/benchmark/       The HTTP endpoint
-  engine-lab/          The page with measured results
-  page.tsx             The sample leaderboard
+  page.tsx             The Market page
+  components/          Its ladder, charts and controls
+  engine-lab/          The Benchmark page
+  leaderboard/         Sample competition: standings
   team-submission-detail/
   protocol-comparison-analytics/
 src/data/demoData.ts   The sample teams
@@ -647,7 +675,7 @@ scripts/bench.ts       The terminal version
 tests/                 Unit tests
 ```
 
-The website uses Next.js, React, Tailwind CSS and Recharts, and is hosted on Vercel.
+The website uses Next.js, React and Tailwind CSS, and is hosted on Vercel. The charts are drawn directly on a canvas, with no chart library.
 
 To learn the code, read `types.ts`, then `orderBook.ts`, `replay.ts` and `benchmark.ts`. Together they are about 400 lines and hold most of the ideas.
 
@@ -685,7 +713,7 @@ It gives several matching engines the same realistic stream of orders, then scor
 No. It doesn't predict prices or place real trades. It tests the machinery that trades pass through.
 
 **What is the most interesting finding?**
-Timing only the engine makes Naive Book look less than twice as slow as Indexed Book. Once you count the queue, it was about 42 times slower in the run above.
+Timed on its own, the slow engine answers 99% of orders within 6.8 µs, which sounds fine. Once you count the queue, that became 2.69 ms in the run above, about 400 times longer.
 
 **Why not just use the average latency?**
 The average hides rare, long delays, and the rare delays tend to come when the market is busiest.
@@ -697,7 +725,7 @@ A second engine, written separately, agrees with it on 25,000 generated commands
 Because one mistake corrupts the book and causes more mistakes. A fast wrong answer is worth less than a slow right one.
 
 **Is the leaderboard real?**
-No, the teams are invented and labelled that way. The Engine Lab numbers are real.
+No, the teams are invented and labelled that way. The Market and Benchmark pages show real output from the engines.
 
 **Are you really sending 400,000 orders per second?**
 No. The engine processes the orders one after another and each one is timed. The 400,000 per second schedule is then applied to those times to work out the queue. [Section 5](#how-benchrank-does-it) explains why.

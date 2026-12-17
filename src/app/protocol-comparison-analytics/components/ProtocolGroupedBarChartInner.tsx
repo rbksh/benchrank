@@ -11,9 +11,17 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import type { Team } from '@/data/mockData';
+import type { Team } from '@/data/demoData';
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: { name: string; value: number; color: string }[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { name: string; value: number; color: string }[];
+  label?: string;
+}) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-surface-2 border border-border rounded-md p-3 text-xs font-mono-data shadow-card-elevated">
@@ -28,13 +36,7 @@ function CustomTooltip({ active, payload, label }: { active?: boolean; payload?:
   );
 }
 
-export default function ProtocolGroupedBarChartInner({
-  teams,
-  activeProtocol,
-}: {
-  teams: Team[];
-  activeProtocol: string;
-}) {
+export default function ProtocolGroupedBarChartInner({ teams }: { teams: Team[] }) {
   const top8 = teams.slice(0, 8).map((t) => ({
     name: t.name.length > 10 ? t.name.slice(0, 10) + '…' : t.name,
     Speed: t.speedScore,
@@ -44,7 +46,11 @@ export default function ProtocolGroupedBarChartInner({
 
   return (
     <ResponsiveContainer width="100%" height={260}>
-      <BarChart data={top8} margin={{ top: 8, right: 16, left: -10, bottom: 0 }} barCategoryGap="25%">
+      <BarChart
+        data={top8}
+        margin={{ top: 8, right: 16, left: -10, bottom: 0 }}
+        barCategoryGap="25%"
+      >
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
         <XAxis
           dataKey="name"
@@ -64,12 +70,7 @@ export default function ProtocolGroupedBarChartInner({
           iconType="circle"
           iconSize={6}
         />
-        <Bar
-          dataKey="Speed"
-          fill={activeProtocol === 'REST' ? 'var(--neon-amber)' : activeProtocol === 'WebSocket' ? '#a78bfa' : 'var(--neon-cyan)'}
-          radius={[2, 2, 0, 0]}
-          maxBarSize={14}
-        />
+        <Bar dataKey="Speed" fill="var(--neon-cyan)" radius={[2, 2, 0, 0]} maxBarSize={14} />
         <Bar dataKey="Stability" fill="var(--neon-green)" radius={[2, 2, 0, 0]} maxBarSize={14} />
         <Bar dataKey="Accuracy" fill="var(--neon-amber)" radius={[2, 2, 0, 0]} maxBarSize={14} />
       </BarChart>

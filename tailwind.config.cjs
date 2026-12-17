@@ -1,8 +1,17 @@
+/**
+ * A theme colour that also works with opacity modifiers such as bg-primary/10.
+ * The variables hold hex values, which Tailwind cannot split into channels by itself.
+ */
+const themed =
+  (name) =>
+  ({ opacityValue } = {}) =>
+    opacityValue === undefined
+      ? `var(${name})`
+      : `color-mix(in srgb, var(${name}) calc(${opacityValue} * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: [
-    './src/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
+  content: ['./src/**/*.{js,ts,jsx,tsx,mdx}'],
   darkMode: 'class',
   theme: {
     container: {
@@ -11,42 +20,42 @@ module.exports = {
     },
     extend: {
       colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
+        background: themed('--background'),
+        foreground: themed('--foreground'),
         primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+          DEFAULT: themed('--primary'),
+          foreground: themed('--primary-foreground'),
         },
         secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+          DEFAULT: themed('--secondary'),
+          foreground: themed('--secondary-foreground'),
         },
         accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
+          DEFAULT: themed('--accent'),
+          foreground: themed('--accent-foreground'),
         },
         muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+          DEFAULT: themed('--muted'),
+          foreground: themed('--muted-foreground'),
         },
         card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
+          DEFAULT: themed('--card'),
+          foreground: themed('--card-foreground'),
         },
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
+        border: themed('--border'),
+        input: themed('--input'),
+        ring: themed('--ring'),
         neon: {
-          cyan: 'var(--neon-cyan)',
-          green: 'var(--neon-green)',
-          magenta: 'var(--neon-magenta)',
-          amber: 'var(--neon-amber)',
-          blue: 'var(--neon-blue)',
+          cyan: themed('--neon-cyan'),
+          green: themed('--neon-green'),
+          magenta: themed('--neon-magenta'),
+          amber: themed('--neon-amber'),
+          blue: themed('--neon-blue'),
         },
         surface: {
-          1: 'var(--surface-1)',
-          2: 'var(--surface-2)',
-          3: 'var(--surface-3)',
+          1: themed('--surface-1'),
+          2: themed('--surface-2'),
+          3: themed('--surface-3'),
         },
       },
       borderRadius: {
@@ -81,5 +90,5 @@ module.exports = {
       },
     },
   },
-  plugins: [require('@tailwindcss/typography')],
+  plugins: [],
 };

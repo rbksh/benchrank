@@ -66,20 +66,28 @@ const MEAN_OFFSET = 12; // ticks
 const AGGRESSION = 3; // ticks
 const MEAN_EXTRA_QTY = 20;
 
+/** Lets a caller push the market into a regime. It is used once, then cleared. */
+export interface FlowControl {
+  force?: Regime;
+}
+
 /**
- * Synthetic order flow. A Markov chain picks the market regime, a mean-reverting process drives
+ * Endless synthetic order flow. A Markov chain picks the market regime, a mean-reverting process drives
  * log-volatility, and the fair price follows a geometric random walk. Orders scatter around it.
  */
-export function generateFlow(count: number, seed: number): FlowEvent[] {
+export function* orderFlow(seed: number, control: FlowControl = {}): Generator<FlowEvent, never> {
   const rng = new Rng(seed);
-  const events: FlowEvent[] = [];
   const cancellable: number[] = []; // limit orders sent so far; some may have filled already
   let regime: Regime = 'calm';
   let logVol = Math.log(REGIME_PARAMS.calm.vol);
   let fair = START_PRICE;
 
-  for (let id = 1; id <= count; id++) {
+  for (let id = 1; ; id++) {
     regime = nextRegime(regime, rng.next());
+    if (control.force) {
+      regime = control.force;
+      control.force = undefined;
+    }
     const p = REGIME_PARAMS[regime];
 
     logVol += VOL_REVERSION * (Math.log(p.vol) - logVol) + VOL_OF_VOL * rng.normal();
@@ -106,9 +114,13 @@ export function generateFlow(count: number, seed: number): FlowEvent[] {
         cancellable.push(id);
       }
     }
-    events.push({ cmd, regime, gap });
+    yield { cmd, regime, gap };
   }
-  return events;
+}
+
+export function generateFlow(count: number, seed: number): FlowEvent[] {
+  const flow = orderFlow(seed);
+  return Array.from({ length: count }, () => flow.next().value);
 }
 
 /** Walk along the row until the cumulative probability passes the uniform draw u. */

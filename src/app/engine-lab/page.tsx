@@ -1,11 +1,6 @@
 import React from 'react';
-import AppLayout from '@/components/AppLayout';
-import EngineLabClient from './components/EngineLabClient';
+import BenchmarkScreen from './components/BenchmarkScreen';
 
-export default function EngineLabPage() {
-  return (
-    <AppLayout>
-      <EngineLabClient />
-    </AppLayout>
-  );
+export default function BenchmarkPage() {
+  return <BenchmarkScreen />;
 }

@@ -10,19 +10,27 @@ import {
   CartesianGrid,
   Tooltip,
 } from 'recharts';
-import type { MetricPoint } from '@/data/mockData';
+import type { MetricPoint } from '@/data/demoData';
 
 function formatTs(ts: string) {
   const d = new Date(ts);
   return `${d.getUTCHours().toString().padStart(2, '0')}:${d.getUTCMinutes().toString().padStart(2, '0')}`;
 }
 
-function CustomTooltip({ active, payload, label }: { active?: boolean; payload?: { value: number }[]; label?: string }) {
+function CustomTooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: { value: number }[];
+  label?: string;
+}) {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-surface-2 border border-border rounded-md p-3 text-xs font-mono-data shadow-card-elevated">
       <p className="text-muted-foreground mb-1">{label} UTC</p>
-      <p className="text-neon-green font-semibold">{(payload[0].value).toFixed(1)}k TPS</p>
+      <p className="text-neon-green font-semibold">{payload[0].value.toFixed(1)}k TPS</p>
     </div>
   );
 }
@@ -39,10 +47,29 @@ export default function TeamThroughputChartInner({ data }: { data: MetricPoint[]
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-        <XAxis dataKey="time" tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }} axisLine={{ stroke: 'var(--border)' }} tickLine={false} interval={4} />
-        <YAxis tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}k`} />
+        <XAxis
+          dataKey="time"
+          tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
+          axisLine={{ stroke: 'var(--border)' }}
+          tickLine={false}
+          interval={4}
+        />
+        <YAxis
+          tick={{ fill: 'var(--muted-foreground)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
+          axisLine={false}
+          tickLine={false}
+          tickFormatter={(v) => `${v}k`}
+        />
         <Tooltip content={<CustomTooltip />} />
-        <Area type="monotone" dataKey="tpsK" stroke="var(--neon-green)" strokeWidth={1.5} fill="url(#tpsGradTeam)" dot={false} activeDot={{ r: 3 }} />
+        <Area
+          type="monotone"
+          dataKey="tpsK"
+          stroke="var(--neon-green)"
+          strokeWidth={1.5}
+          fill="url(#tpsGradTeam)"
+          dot={false}
+          activeDot={{ r: 3 }}
+        />
       </AreaChart>
     </ResponsiveContainer>
   );

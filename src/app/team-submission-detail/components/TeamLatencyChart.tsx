@@ -2,7 +2,7 @@
 
 import React from 'react';
 import dynamic from 'next/dynamic';
-import type { MetricPoint } from '@/data/mockData';
+import type { MetricPoint } from '@/data/demoData';
 
 const Inner = dynamic(() => import('./TeamLatencyChartInner'), { ssr: false });
 

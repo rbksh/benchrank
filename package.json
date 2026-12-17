@@ -51,7 +51,8 @@
     "format": "prettier --write \"src/**/*.{ts,tsx,css,md,json}\"",
     "serve": "next start",
     "type-check": "tsc --noEmit",
-    "bench": "node scripts/bench.ts"
+    "bench": "node scripts/bench.ts",
+    "test": "node --test \"tests/**/*.test.ts\""
   },
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.15",

@@ -1,19 +1,13 @@
 import React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { IBM_Plex_Sans_Condensed } from 'next/font/google';
+import TopBar from '@/components/TopBar';
 import '../styles/tailwind.css';
 
-const geist = Geist({
+const plex = IBM_Plex_Sans_Condensed({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-geist',
-  display: 'swap',
-});
-
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
+  weight: ['400', '500', '600'],
+  variable: '--font-plex',
   display: 'swap',
 });
 
@@ -33,8 +27,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable} dark`}>
-      <body className={geist.className}>{children}</body>
+    <html lang="en" className={plex.variable}>
+      <body className={`${plex.className} text-sm min-h-screen flex flex-col`}>
+        <TopBar />
+        {children}
+      </body>
     </html>
   );
 }
